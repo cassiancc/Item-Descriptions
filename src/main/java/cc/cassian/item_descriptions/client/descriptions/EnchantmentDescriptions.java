@@ -6,10 +6,10 @@ import cc.cassian.item_descriptions.client.helpers.ModHelpers;
 import cc.cassian.item_descriptions.client.helpers.ModStyle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
-import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentContents;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -17,6 +17,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.List;
@@ -67,6 +68,7 @@ public class EnchantmentDescriptions {
 		return EnchantmentHelper.getEnchantmentsForCrafting(stack);
 	}
 
+    //? if <26.4 {
     public static void fixEnchantmentDescription(ItemStack stack, List<Component> lines) {
         if (ModClient.CONFIG.enchantmentDescriptions.enable.value() && useInternalEnchantmentDescriptions()) {
             if (ModClient.CONFIG.enchantmentDescriptions.onlyShowOnBooks.value() && !stack.getItem().equals(Items.ENCHANTED_BOOK))
@@ -114,15 +116,26 @@ public class EnchantmentDescriptions {
             return false;
         });
     }
+    //?}
 
+    @SuppressWarnings("unused")
     public static void addEnchantmentDescription(List<Component> components, Holder<Enchantment> enchant) {
+        MutableComponent enchantment = addEnchantmentDescription(enchant);
+        if (enchantment != null) {
+            Component name = Enchantment.getFullname(enchant, 1);
+            List<Component> tooltip = ModHelpers.createTooltip(name, enchantment, true);
+            components.addAll(tooltip);
+        }
+    }
+
+    public static @Nullable MutableComponent addEnchantmentDescription(Holder<Enchantment> enchant) {
         if (EnchantmentDescriptions.showEnchantmentDescriptions() && ModClient.CONFIG.enchantmentDescriptions.enchantingTable.value()) {
             Component name = Enchantment.getFullname(enchant, 1);
             if (name.getContents() instanceof TranslatableContents content) {
-                List<Component> tooltip = ModHelpers.createTooltip(name, new DescriptionKey("enchantment", content.getKey()).toText().setStyle(ModStyle.ENCHANTMENT_DESCRIPTIONS), true);
-                components.addAll(tooltip);
+                return new DescriptionKey("enchantment", content.getKey()).toText().setStyle(ModStyle.ENCHANTMENT_DESCRIPTIONS);
             }
         }
+        return null;
     }
 
     /**
@@ -132,7 +145,7 @@ public class EnchantmentDescriptions {
         return ModClient.CONFIG.enchantmentDescriptions.enable.value() && useInternalEnchantmentDescriptions() && (ModHelpers.tooltipKeyPressed() || ModClient.CONFIG.enchantmentDescriptions.displayAlways.value());
     }
 
-    public static @NotNull DescriptionKey getDescriptionKey(Enchantment enchantment) {
+    public static DescriptionKey getDescriptionKey(Enchantment enchantment) {
         return getEnchantmentDescriptionKey(enchantment);
     }
 

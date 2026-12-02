@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -19,7 +19,7 @@ public class BlockDescriptions {
     /**
      * Create a block's lore key based off data from WAILA-based Block Accessors like Jade/WTHIT/HYWLA.
      */
-    public static DescriptionKey createBlockDescription(Block block, Level world, BlockPos pos, BlockState state, BlockEntity blockEntity) {
+    public static DescriptionKey createBlockDescription(Block block, Level world, @Nullable BlockPos pos, BlockState state, BlockEntity blockEntity) {
         //Convert block translation key to lore translation key.
         DescriptionKey loreKey = findLoreKey(block);
         //? if fabric {
@@ -88,11 +88,11 @@ public class BlockDescriptions {
         return DescriptionKey.checkLoreKey(key.hasTranslation() ? key : TagHelpers.checkGenericTagList(state));
     }
 
-    public static @NotNull DescriptionKey getDescriptionKey(BlockState blockState) {
+    public static DescriptionKey getDescriptionKey(BlockState blockState) {
         return getDescriptionKey(blockState.getBlock());
     }
 
-    public static @NotNull DescriptionKey getDescriptionKey(Block block) {
+    public static DescriptionKey getDescriptionKey(Block block) {
         return DescriptionKey.ofTranslationKey(block.getDescriptionId());
     }
 }

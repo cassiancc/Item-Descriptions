@@ -130,6 +130,7 @@ public class ItemDescriptions {
         return false;
     }
 
+    //? if <26.4 {
     public static void fixItemDescription(ItemStack stack, List<Component> lines) {
         if (ModClient.CONFIG.itemDescriptions.value() && showItemDescriptions()) {
             //Find and wrap tooltip. Will be disabled if TooltipFix is installed.
@@ -158,6 +159,7 @@ public class ItemDescriptions {
 
         }
     }
+    //?}
 
     /**
      * Check if an Item Stack has a particular component.
@@ -213,23 +215,23 @@ public class ItemDescriptions {
         lines.add(text.setStyle(ModStyle.MOD_NAME));
     }
 
-    public static String getModName(ItemStack stack) {
-        return Platform.INSTANCE.getModName(stack);
-    }
-
+    //? if <26.4 {
+    
     public static void fixItemStackDescriptionTooltip(ItemStack stack, Item.TooltipContext context, TooltipFlag type, List<Component> lines) {
         if (!ModHelpers.useInternalWrapper())
             return;
         EnchantmentDescriptions.fixEnchantmentDescription(stack, lines);
         if (ModHelpers.useInternalWrapper())
             fixItemDescription(stack, lines);
-    }
 
-    public static @NotNull DescriptionKey getDescriptionKey(ItemStack stack) {
+    }
+    //?}
+
+    public static DescriptionKey getDescriptionKey(ItemStack stack) {
         return getDescriptionKey(stack.getItem());
     }
 
-    public static @NotNull DescriptionKey getDescriptionKey(Item item) {
+    public static DescriptionKey getDescriptionKey(Item item) {
         return DescriptionKey.ofTranslationKey(item.getDescriptionId());
     }
 }

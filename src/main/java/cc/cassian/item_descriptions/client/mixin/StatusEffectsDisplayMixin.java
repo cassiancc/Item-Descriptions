@@ -35,7 +35,10 @@ public abstract class StatusEffectsDisplayMixin {
     }
 
     @Inject(method = "extractText", at = @At(value = "INVOKE", shift = At.Shift.AFTER, target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;III)V"))
-    private void forceShowDescriptions(GuiGraphicsExtractor graphics, Component effectText, Component duration, Font font, int x0, int y0, int textureWidth, int yStep, int mouseX, int mouseY, CallbackInfo ci, @Local(name = "shouldClip") LocalBooleanRef bl) {
+    private void forceShowDescriptions(GuiGraphicsExtractor graphics, Component effectText, Component duration, Font font, int x0, int y0, int textureWidth, int yStep,
+                                       //? if <26.4
+                                       int mouseX, int mouseY,
+                                       CallbackInfo ci, @Local(name = "shouldClip") LocalBooleanRef bl) {
         if (!bl.get())
             bl.set(true);
     }

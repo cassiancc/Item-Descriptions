@@ -4,9 +4,6 @@ import cc.cassian.item_descriptions.client.DescriptionKey;
 import cc.cassian.item_descriptions.client.ModClient;
 import cc.cassian.item_descriptions.client.descriptions.*;
 import net.minecraft.client.Minecraft;
-//? if <1.21.9 {
-/*import net.minecraft.client.gui.screens.Screen;
-*///?}
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -103,12 +100,7 @@ public class TagHelpers {
     private static void addSafe(ArrayList<Component> tags, DescriptionKey newAdd) {
         Component newText;
         if (
-        //? if >1.21.8 {
-        Minecraft.getInstance()
-        //?} else {
-        /*Screen
-        *///?}
-        .hasAltDown())
+        Minecraft.getInstance().hasAltDown())
             newText = newAdd.toText();
         else {
             newText = Component.literal(newAdd.toString());

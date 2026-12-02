@@ -33,6 +33,7 @@ public final class ItemDescriptionsFabricClient implements ClientModInitializer 
         }
         ItemTooltipCallback.EVENT.addPhaseOrdering(Event.DEFAULT_PHASE, FABRIC_EVENT_PHASE);
         // Fix tooltips.
+        //? if <26.4
         ItemTooltipCallback.EVENT.register(FABRIC_EVENT_PHASE, ItemDescriptions::fixItemStackDescriptionTooltip);
         ClientLifecycleEvents.CLIENT_STARTED.register((client -> {
             ModLists.loadLists();

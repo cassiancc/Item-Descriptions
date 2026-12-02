@@ -52,7 +52,11 @@ public class ModHelpers {
      * Check if ToolTipFix is installed and its wrapper should be used.
      */
     public static boolean useInternalWrapper() {
+        //? if >26.3 {
+        /*return false;
+        *///?} else {
         return !isLoaded("tooltipfix");
+        //?}
     }
 
     /**
@@ -226,8 +230,12 @@ public class ModHelpers {
         //Setup list to store (potentially multi-line) tooltip.
         ArrayList<Component> lines = new ArrayList<>();
         //Check if the key exists.
+        //? if <26.4 {
         wrapTooltip(name, lines, List.of(text));
         resetWrapValues();
+        //?} else {
+        /*lines.add(text);
+        *///?}
         return lines;
     }
 
@@ -239,6 +247,9 @@ public class ModHelpers {
      * @param style   How to style the text content
      */
     public static List<Component> createTooltip(Component name, String loreKey, boolean wrap, Style style) {
+        //? if >=26.4 {
+        /*return List.of(Component.translatable(loreKey));
+        *///?} else {
         //Setup list to store (potentially multi-line) tooltip.
         ArrayList<Component> lines = new ArrayList<>();
         //Check if the key exists.
@@ -257,6 +268,7 @@ public class ModHelpers {
             }
         }
         return lines;
+        //?}
     }
 
     // Store this outside of the method to make sure that it can be carried over to other calls of wrapTooltip.
@@ -283,6 +295,7 @@ public class ModHelpers {
      */
     @SuppressWarnings("all")
     private static void wrapTooltipInternal(Component name, List<Component> lines, List<Component> keys) {
+        //? if <26.4 {
 
         Font textRenderer = Minecraft.getInstance().font;
         if (textRenderer != null && ModClient.CONFIG.style.length.value() != 0) {
@@ -331,6 +344,7 @@ public class ModHelpers {
                 wrapTooltipInternal(name, lines, originalText.getSiblings());
             }
         }
+        //?}
     }
 
     private static Component createNewLine(List<Component> lines, Component text, Font textRenderer, int maxLength) {

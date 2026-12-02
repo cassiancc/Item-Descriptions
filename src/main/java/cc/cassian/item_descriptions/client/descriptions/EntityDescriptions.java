@@ -10,7 +10,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.decoration.painting.Painting;
 import net.minecraft.world.entity.player.Player;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -46,11 +45,12 @@ public class EntityDescriptions {
         return DescriptionKey.checkLoreKey(key.hasTranslation() ? key : TagHelpers.checkGenericTagList(entity));
     }
 
-    public static @NotNull DescriptionKey getDescriptionKey(EntityType<?> entityType) {
+    public static DescriptionKey getDescriptionKey(EntityType<?> entityType) {
         return DescriptionKey.ofTranslationKey(entityType.getDescriptionId());
     }
 
-    public static @NotNull DescriptionKey getDescriptionKey(Entity entity) {
+    @SuppressWarnings("unused")
+    public static DescriptionKey getDescriptionKey(Entity entity) {
         return DescriptionKey.ofTranslationKey(getEntityTranslationKey(entity));
     }
 

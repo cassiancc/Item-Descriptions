@@ -71,8 +71,10 @@ public class ModConfig extends ReflectiveConfig {
         @Comment("This setting changes whether block, item, and entity tooltips are bolded.")
         public final TrackedValue<Boolean> bold = this.value(false);
 
+        //? if <26.4 {
         @Comment("Changes the minimum width of multi-line tooltip. Expands for longer item names. Ignored when ToolTipFix is present.")
         public final TrackedValue<Integer> length = this.value(160);
+        //?}
 
         @SerializedName("mod_name_colour")
         @Comment("Colour of the mod name tooltip")

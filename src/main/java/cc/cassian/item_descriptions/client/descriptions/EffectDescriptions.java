@@ -10,7 +10,6 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,6 +57,7 @@ public class EffectDescriptions {
         }
     }
 
+    @SuppressWarnings("unused")
     public static void createEffectDescription(Component name, List<Component> textConsumer, MobEffectInstance statusEffectInstance) {
         createEffectDescription(name, textConsumer::add, statusEffectInstance);
     }
@@ -83,11 +83,11 @@ public class EffectDescriptions {
         return false;
     }
 
-    public static @NotNull DescriptionKey getDescriptionKey(MobEffect effect) {
+    public static DescriptionKey getDescriptionKey(MobEffect effect) {
         return new DescriptionKey("effect", effect.getDescriptionId());
     }
 
-    public static @NotNull DescriptionKey getDescriptionKey(MobEffectInstance effect) {
+    public static DescriptionKey getDescriptionKey(MobEffectInstance effect) {
         return new DescriptionKey("effect", effect.getDescriptionId());
     }
 }
