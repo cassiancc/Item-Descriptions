@@ -1,8 +1,8 @@
 package cc.cassian.item_descriptions.client.descriptions;
 
+import cc.cassian.asphodel.Platform;
 import cc.cassian.item_descriptions.client.DescriptionKey;
 import cc.cassian.item_descriptions.client.ModClient;
-import cc.cassian.item_descriptions.client.Platform;
 import cc.cassian.item_descriptions.client.helpers.ModHelpers;
 import cc.cassian.item_descriptions.client.helpers.ModLists;
 import cc.cassian.item_descriptions.client.helpers.ModStyle;
@@ -210,9 +210,7 @@ public class ItemDescriptions {
     }
 
     private static void addModName(ItemStack stack, List<Component> lines) {
-        String namespace = Platform.INSTANCE.getModName(stack);
-        MutableComponent text = Component.literal(namespace);
-        lines.add(text.setStyle(ModStyle.MOD_NAME));
+        lines.add(Component.literal(Platform.INSTANCE.getModNameForItem(stack)).setStyle(ModStyle.MOD_NAME));
     }
 
     //? if <26.4 {

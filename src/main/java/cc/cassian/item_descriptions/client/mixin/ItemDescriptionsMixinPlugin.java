@@ -1,6 +1,7 @@
 package cc.cassian.item_descriptions.client.mixin;
 
-import cc.cassian.item_descriptions.client.Platform;
+
+import cc.cassian.asphodel.Platform;
 import cc.cassian.item_descriptions.client.helpers.ModHelpers;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;

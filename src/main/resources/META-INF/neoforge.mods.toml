@@ -11,6 +11,7 @@ description = '''
 This mod adds unique descriptions for all blocks, items, enchantments, effects, and mobs - built in a way that makes it easy to add modded content.
 '''
 logoFile = "icon.png"
+iconFile = "icon.png"
 issueTrackerURL = "https://github.com/cassiancc/Item-Descriptions/issues"
 displayURL="https://moddedmc.wiki/en/project/item-descriptions/"
 modURL="https://moddedmc.wiki/en/project/item-descriptions/"
@@ -27,6 +28,13 @@ side = "CLIENT"
 modId = "minecraft"
 type = "required"
 versionRange = "[${minecraft}]"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.item_descriptions]]
+modId = "asphodel_api"
+type = "required"
+versionRange = "[1.4.1, ]"
 ordering = "NONE"
 side = "CLIENT"
 

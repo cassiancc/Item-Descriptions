@@ -1,5 +1,6 @@
 package cc.cassian.item_descriptions.client.descriptions;
 
+import cc.cassian.asphodel.Platform;
 import cc.cassian.item_descriptions.client.DescriptionKey;
 import cc.cassian.item_descriptions.client.ModClient;
 import cc.cassian.item_descriptions.client.helpers.ModHelpers;
@@ -23,7 +24,7 @@ public class BlockDescriptions {
         //Convert block translation key to lore translation key.
         DescriptionKey loreKey = findLoreKey(block);
         //? if fabric {
-        if (ModHelpers.isLoaded("polymer-bundled"))
+        if (Platform.INSTANCE.isModLoaded("polymer-bundled"))
             if (pos != null && PolymerHelpers.isPolymerBlock(pos)) {
                 loreKey = new DescriptionKey(PolymerHelpers.findPolymerBlockIdentifier(pos));
             }
@@ -36,7 +37,7 @@ public class BlockDescriptions {
                 return profileKey;
             }
         }
-        if (ModHelpers.isLoaded("fastitemframes")) {
+        if (Platform.INSTANCE.isModLoaded("fastitemframes")) {
             if (FastItemFramesHelpers.isFastItemFrame(blockEntity)) {
                 var contents = FastItemFramesHelpers.getFastItemFrameContents(blockEntity);
                 if (contents != null)

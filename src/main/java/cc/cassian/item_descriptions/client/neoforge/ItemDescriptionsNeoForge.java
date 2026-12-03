@@ -2,9 +2,8 @@ package cc.cassian.item_descriptions.client.neoforge;
 
 //? neoforge {
 
-/*import cc.cassian.item_descriptions.client.ModClient;
-import cc.cassian.item_descriptions.client.Platform;
-import cc.cassian.item_descriptions.client.config.ModConfigFactory;
+/*import cc.cassian.asphodel.Platform;
+import cc.cassian.item_descriptions.client.ModClient;
 import cc.cassian.item_descriptions.client.descriptions.EffectDescriptions;
 import cc.cassian.item_descriptions.client.descriptions.ItemDescriptions;
 import cc.cassian.item_descriptions.client.helpers.ModHelpers;
@@ -23,7 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.GatherEffectScreenTooltipsEvent;import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.event.GatherEffectScreenTooltipsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -38,8 +37,6 @@ public final class ItemDescriptionsNeoForge {
     public ItemDescriptionsNeoForge(IEventBus eventBus, ModContainer modContainer) {
         // Load config.
         ModClient.init();
-        // Register config screen.
-        registerModsPage();
         // Register Useful Spyglass compatibility
         if (Platform.INSTANCE.isLoaded("usefulspyglass")) {
             NeoForge.EVENT_BUS.addListener(UsefulSpyglassHelpers::registerBlockEvent);
@@ -74,17 +71,6 @@ public final class ItemDescriptionsNeoForge {
     public static void generateMissing(TagsUpdatedEvent.ClientPacketReceived event) {
         if (ModClient.CONFIG.developerOptions.generateMissing.value()) {
             Minecraft.getInstance().execute(() -> ModHelpers.generateMissingTranslations(null));
-        }
-    }
-
-    //Integrate Cloth Config screen (if mod present) with NeoForge mod menu.
-    public void registerModsPage() {
-        //Display Cloth Config/YACL screen if mod present, else error.
-        if (ModList.get().isLoaded("yet_another_config_lib_v3")) {
-            ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class, () -> new ModConfigFactory("yacl"));
-        }
-        else if (ModList.get().isLoaded("cloth_config") && !ModClient.CONFIG.developerOptions.configScreen.value().equals("yacl")) {
-            ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class, () -> new ModConfigFactory("cloth-config"));
         }
     }
 }

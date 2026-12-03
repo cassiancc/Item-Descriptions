@@ -1,5 +1,7 @@
 package cc.cassian.item_descriptions.client.descriptions;
 
+import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.item_descriptions.client.DescriptionKey;
 import cc.cassian.item_descriptions.client.ModClient;
 import cc.cassian.item_descriptions.client.helpers.ModHelpers;
@@ -30,7 +32,7 @@ public class EnchantmentDescriptions {
     public static boolean useInternalEnchantmentDescriptions() {
         if (ModClient.CONFIG.developerOptions.forceEnableEnchantmentDescriptions.value())
             return true;
-        else return !(ModHelpers.isLoaded("idwtialsimmoedm") || ModHelpers.isLoaded("enchdesc"));
+        else return !(Platform.INSTANCE.isModLoaded("idwtialsimmoedm") || Platform.INSTANCE.isModLoaded("enchdesc"));
     }
 
     public static boolean createEnchantmentDescription(ItemStack stack, List<Component> lines) {
@@ -111,7 +113,7 @@ public class EnchantmentDescriptions {
             // Check whether the translation exists, and if the key is either an enchantment.*.*.description/desc or lore.*.* key.
             if (ModHelpers.hasTranslation(content.getKey()) && (split.length == 4 && split[0].equals("enchantment") && (split[3].equals("description") || split[3].equals("desc")) || split.length == 3 && split[0].equals("lore"))) {
                 // Whether the namespace and path maps to an enchantment on this item. If so, return true.
-                return enchantments.stream().anyMatch(entry -> (entry).is(ModHelpers.of(namespace, path)));
+                return enchantments.stream().anyMatch(entry -> (entry).is(CommonUtils.id(namespace, path)));
             }
             return false;
         });

@@ -33,9 +33,6 @@
     "client": [
       "cc.cassian.item_descriptions.client.fabric.ItemDescriptionsFabricClient"
     ],
-    "modmenu": [
-      "cc.cassian.item_descriptions.client.config.fabric.ModMenuIntegration"
-    ],
     "jade": [
       "cc.cassian.item_descriptions.client.jade.JadeIntegration"
     ],
@@ -49,8 +46,7 @@
   "depends": {
     "fabricloader": ">=0.15.7",
     "minecraft": "${minecraft}",
-    "fabric-item-api-v1": "*",
-    "fabric-lifecycle-events-v1": "*"
+    "asphodel_api": ">=1.4.1"
   },
   "recommends": {
     "yet_another_config_lib_v3": "*",

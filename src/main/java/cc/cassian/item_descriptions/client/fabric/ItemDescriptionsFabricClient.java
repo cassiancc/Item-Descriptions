@@ -2,8 +2,8 @@ package cc.cassian.item_descriptions.client.fabric;
 
 //? fabric {
 
+import cc.cassian.asphodel.Platform;
 import cc.cassian.item_descriptions.client.ModClient;
-import cc.cassian.item_descriptions.client.Platform;
 import cc.cassian.item_descriptions.client.descriptions.ItemDescriptions;
 import cc.cassian.item_descriptions.client.helpers.ModHelpers;
 import cc.cassian.item_descriptions.client.helpers.ModLists;

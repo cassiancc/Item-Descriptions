@@ -150,28 +150,9 @@ tasks {
 }
 
 dependencies {
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    jarJar("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    if (stonecutter.eval(mcVersion, "<1.21.9")) {
-        "additionalRuntimeClasspath"("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    }
+    implementation("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel_api")}+${property("deps.minecraft")}")
+    interfaceInjectionData("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel_api")}+${property("deps.minecraft")}")
 
-
-
-    // YACL
-    if (hasProperty("deps.yacl")) {
-        compileOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-neoforge")
-        compileOnly("thedarkcolour:kotlinforforge-neoforge:5.10.0")
-    } else {
-        compileOnly("dev.isxander:yet-another-config-lib:3.8.0+1.21.9-neoforge")
-    }
-    // Cloth Config
-    if (hasProperty("deps.cloth")) {
-        compileOnly("me.shedaniel.cloth:cloth-config-neoforge:${property("deps.cloth")}")
-        runtimeOnly("me.shedaniel.cloth:cloth-config-neoforge:${property("deps.cloth")}")
-    } else {
-        compileOnly("me.shedaniel.cloth:cloth-config-neoforge:19.0.147")
-    }
     // Useful Spyglass
     if (hasProperty("deps.useful_spyglass")) {
         implementation("maven.modrinth:useful-spyglass:${property("deps.useful_spyglass")}")
@@ -243,7 +224,7 @@ publishMods {
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
-        optional("yacl")
+        requires("asphodel-api")
         optional("jade")
     }
 
@@ -252,8 +233,9 @@ publishMods {
         accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(property("publish.curseforge_minecraft_version").toString())
         minecraftVersions.addAll(additionalVersions)
-        clientRequired=true
-        serverRequired=false
+        client=true
+        server=false
+        requires("asphodel-api")
     }
 }
 

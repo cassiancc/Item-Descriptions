@@ -1,5 +1,6 @@
 package cc.cassian.item_descriptions.client;
 
+import cc.cassian.asphodel.Platform;
 import cc.cassian.item_descriptions.client.config.ModConfig;
 import cc.cassian.item_descriptions.client.helpers.ModHelpers;
 import cc.cassian.item_descriptions.client.helpers.ModStyle;
@@ -18,6 +19,5 @@ public class ModClient {
 
     public static void init() {
         ModStyle.updateStyles();
-
     }
 }

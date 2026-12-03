@@ -1,5 +1,6 @@
 package cc.cassian.item_descriptions.client.descriptions;
 
+import cc.cassian.asphodel.Platform;
 import cc.cassian.item_descriptions.client.DescriptionKey;
 import cc.cassian.item_descriptions.client.ModClient;
 import cc.cassian.item_descriptions.client.helpers.ModHelpers;
@@ -22,7 +23,7 @@ public class EffectDescriptions {
     public static boolean useInternalEffectDescriptions() {
         if (ModClient.CONFIG.developerOptions.forceEnableEffectDescriptions.value())
             return true;
-        else return !(ModHelpers.isLoaded("potiondescriptions") || ModHelpers.isLoaded("effectdescriptions"));
+        else return !(Platform.INSTANCE.isModLoaded("potiondescriptions") || Platform.INSTANCE.isModLoaded("effectdescriptions"));
     }
 
     public static List<Component> createEffectDescription(List<Component> text) {

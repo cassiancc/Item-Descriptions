@@ -13,6 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.tags.TagKey;
 import net.minecraft.network.chat.Component;
+//? if >=26.4
+//import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,6 +36,7 @@ public class TagHelpers {
         //Temporary - Spawn Eggs do not yet have a tag.
         if (item instanceof SpawnEggItem spawnEggItem) {
             if (ModClient.CONFIG.spawnEggsShowEntity.value()) {
+                //~ if >=26.4 'SpawnEggItem.getType'->'TypedEntityData.getType'
                 EntityType<?> entityType = SpawnEggItem.getType(stack);
                 if (entityType != null) {
                     var key = EntityDescriptions.getDescriptionKey(entityType);

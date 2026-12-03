@@ -1,12 +1,13 @@
 package cc.cassian.item_descriptions.client.helpers;
 
+import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.client.util.InputUtil;
+import cc.cassian.asphodel.util.CommonUtils;
 import cc.cassian.item_descriptions.client.DescriptionKey;
 import cc.cassian.item_descriptions.client.ModClient;
-import cc.cassian.item_descriptions.client.Platform;
 import cc.cassian.item_descriptions.client.descriptions.*;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import folk.sisby.kaleido.lib.quiltconfig.api.values.TrackedValue;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.locale.Language;
@@ -34,6 +35,7 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
+import static cc.cassian.asphodel.client.util.TooltipWrapper.wrapTooltip;
 import static cc.cassian.item_descriptions.client.ModClient.LOGGER;
 import static cc.cassian.item_descriptions.client.ModClient.MOD_ID;
 
@@ -41,11 +43,7 @@ public class ModHelpers {
     public static final Identifier FABRIC_EVENT_PHASE = of("description_tooltip");
 
     public static Identifier of(String path) {
-        return ModHelpers.of(MOD_ID, path);
-    }
-
-    public static Identifier of(String namespace, String path) {
-        return Identifier.fromNamespaceAndPath(namespace, path);
+        return CommonUtils.id(MOD_ID, path);
     }
 
     /**
@@ -55,15 +53,8 @@ public class ModHelpers {
         //? if >26.3 {
         /*return false;
         *///?} else {
-        return !isLoaded("tooltipfix");
+        return !Platform.INSTANCE.isModLoaded("tooltipfix");
         //?}
-    }
-
-    /**
-     * Check if a mod is loaded
-     */
-    public static boolean isLoaded(String mod) {
-        return Platform.INSTANCE.isLoaded(mod);
     }
 
     /**
@@ -110,44 +101,12 @@ public class ModHelpers {
     }
 
     /**
-     * Handles detection of when a line break should be added in a tooltip.
-     */
-    public static int getIndex(String translatedKey, int maxLength) {
-        String subKey = translatedKey.substring(0, maxLength);
-        int index;
-        //Find the last space character in the substring, if not, default to the length of the substring.
-        if (subKey.contains(" ")) {
-            index = subKey.lastIndexOf(" ");
-        }
-        else index = maxLength;
-        return index;
-    }
-
-    /**
      * Check if a keybind is pressed and a tooltip should be displayed.
      */
     public static boolean tooltipKeyPressed() {
-        var ctrl =
-            //? if >1.21.8 {
-            Minecraft.getInstance()
-            //?} else {
-            /*Screen
-            *///?}
-            .hasControlDown();
-        var alt =
-            //? if >1.21.8 {
-            Minecraft.getInstance()
-            //?} else {
-            /*Screen
-            *///?}
-            .hasAltDown();
-        var shift =
-            //? if >1.21.8 {
-            Minecraft.getInstance()
-            //?} else {
-            /*Screen
-            *///?}
-            .hasShiftDown();
+        var ctrl = InputUtil.hasControlDown();
+        var alt = InputUtil.hasAltDown();
+        var shift = InputUtil.hasShiftDown();
         if (ModClient.CONFIG.keybinds.displayWhenCtrlIsHeld.value() && ctrl) return checkKey(ctrl);
         else if (ModClient.CONFIG.keybinds.displayWhenShiftIsHeld.value() && shift) return checkKey(shift);
         else if (ModClient.CONFIG.keybinds.displayWhenAltIsHeld.value() && alt) return checkKey(alt);
@@ -193,10 +152,6 @@ public class ModHelpers {
         lines.add(1, getHintText().setStyle(ModStyle.HINT));
     }
 
-    public static MutableComponent translatableWithFallback(String translatable, String fallback) {
-        return Component.translatableWithFallback(translatable, fallback);
-    }
-
     /**
      * Create a custom multi-line tooltip.
      *
@@ -232,7 +187,6 @@ public class ModHelpers {
         //Check if the key exists.
         //? if <26.4 {
         wrapTooltip(name, lines, List.of(text));
-        resetWrapValues();
         //?} else {
         /*lines.add(text);
         *///?}
@@ -263,183 +217,11 @@ public class ModHelpers {
                 }
                 else {
                     wrapTooltip(name, lines, List.of(Component.literal(translatedKey).setStyle(style)));
-                    resetWrapValues();
                 }
             }
         }
         return lines;
         //?}
-    }
-
-    // Store this outside of the method to make sure that it can be carried over to other calls of wrapTooltip.
-    private static int lineTextWidth = 0;
-    // This is a hook for any mod that wishes to indent the description text while it is translatable.
-    private static boolean shouldIndent = false;
-    private static Component indentationText = null;
-
-    private static void resetWrapValues() {
-        lineTextWidth = 0;
-        shouldIndent = true;
-        indentationText = null;
-    }
-
-
-    private static void wrapTooltip(Component name, List<Component> lines, List<Component> keys) {
-        Minecraft.getInstance().execute(() -> wrapTooltipInternal(name, lines, keys));
-    }
-
-    /**
-     * An internal method for wrapping this tooltip.
-     * @param lines The lines for the final tooltip.
-     * @param keys Any contents that make up this text object. Obtained through {@link Component#getSiblings()}.
-     */
-    @SuppressWarnings("all")
-    private static void wrapTooltipInternal(Component name, List<Component> lines, List<Component> keys) {
-        //? if <26.4 {
-
-        Font textRenderer = Minecraft.getInstance().font;
-        if (textRenderer != null && ModClient.CONFIG.style.length.value() != 0) {
-            int maxLength = Math.max(ModClient.CONFIG.style.length.value(), textRenderer.width(name));
-            for (Component originalText : keys) {
-                // Get the text without siblings, as they're individually handled after the initial content.
-                Component translated = originalText.plainCopy().setStyle(originalText.getStyle());
-                if (translated.getContents() instanceof TranslatableContents translatable)
-                    translated = Component.literal(I18n.get(translatable.getKey())).setStyle(translated.getStyle());
-
-                if (shouldIndent && translated.getString().isBlank() && !translated.getString().isEmpty()) {
-                    indentationText = originalText.plainCopy();
-                    // Before moving onto the next bit of text, handle any siblings of the original text.
-                    wrapTooltipInternal(name, lines, originalText.getSiblings());
-                    shouldIndent = false;
-                    continue;
-                }
-                shouldIndent = false;
-                //Any tooltip longer than XX pixels should be shortened.
-                while (lineTextWidth + textRenderer.width(translated) >= maxLength && translated.getString().contains(" ")) {
-                    // Reset the line width.
-                    lineTextWidth = 0;
-                    // Remove the line substring from the start of the remaining string. Repeat.
-                    translated = createNewLine(lines, translated, textRenderer, maxLength);
-                }
-                //Add the remainder of this tooltip text.
-                if (!translated.getString().isEmpty()) {
-                    //Any additional tooltip less than XX pixels should be merged and shortened.
-                    if (!lines.isEmpty() && lines.size() > 1 && textRenderer.width(lines.get(lines.size() - 1)) + textRenderer.width(translated) < maxLength && translated.getString().contains(" ")) {
-                        // Remove the previous text...
-                        Component oldText = lines.removeLast();
-                        // And merge it into the new one.
-                        Component newText = oldText.copy().append(translated);
-                        // Create a new line with the merged text object.
-                        createNewLine(lines, newText, textRenderer, maxLength);
-                        // Set the text line width
-                        lineTextWidth = 0;
-                    } else {
-                        // Set the text line width
-                        lineTextWidth = textRenderer.width(translated);
-                        createNewLine(lines, translated, textRenderer, maxLength);
-                    }
-                }
-
-                // Before moving onto the next bit of text, handle any siblings of the original text.
-                wrapTooltipInternal(name, lines, originalText.getSiblings());
-            }
-        }
-        //?}
-    }
-
-    private static Component createNewLine(List<Component> lines, Component text, Font textRenderer, int maxLength) {
-        int lineLength = text.getString().length();
-        // Find where to end this line, starting from the remaining string.
-        if (text.getString().contains("\n")) {
-            lineLength = text.getString().indexOf("\n");
-        } else {
-            while (text.getString().substring(0, lineLength).contains(" ") && textRenderer.width(Component.literal(text.getString().substring(0, lineLength))) >= maxLength) {
-                lineLength = getIndex(text.getString(), lineLength);
-            }
-        }
-        Component newLine = subText(text, 0, lineLength);
-        if (indentationText != null) {
-            newLine = indentationText.copy().append(newLine);
-        }
-        // Add the line.
-        lines.add(newLine);
-        // Return a new literal that removes the operated characters.
-        return subText(text, lineLength + 1);
-    }
-
-    private static Component subText(Component text, int beginIndex) {
-        return subText(text, beginIndex, text.getString().length());
-    }
-
-    private static Component subText(Component text, int beginIndex, int endIndex) {
-        return subText(text, beginIndex, endIndex, 0);
-    }
-
-    private static Component subText(Component text, int beginIndex, int endIndex, int currentIndex) {
-        MutableComponent mutable = text.plainCopy();
-
-        if (beginIndex > mutable.getString().length()) {
-            beginIndex -= mutable.getString().length();
-            currentIndex += mutable.getString().length();
-        } else {
-            // Substring the beginning index.
-            String string = mutable.getString();
-            string = string.substring(beginIndex, Math.min(endIndex - currentIndex, string.length()));
-            mutable = Component.literal(string).setStyle(text.getStyle());
-            currentIndex += string.length();
-        }
-
-        if (currentIndex >= endIndex)
-            return mutable;
-
-        for (Component sibling : text.getSiblings()) {
-            if (currentIndex >= endIndex)
-                break;
-            Component subTextSibling = subText(sibling, beginIndex, endIndex, currentIndex);
-            currentIndex += subTextSibling.getString().length();
-            mutable.append(subTextSibling);
-        }
-
-        return mutable;
-
-    }
-
-    /**
-     * Automatically generate translation keys for config options.
-     */
-    public static Component fieldName(TrackedValue<?> field) {
-        return Component.translatable("config.%s.%s".formatted(MOD_ID, toSnakeCase(field.key().toString())));
-    }
-
-    public static String toSnakeCase(String field) {
-        return field.replaceAll("([a-z])([A-Z]+)", "$1_$2").toLowerCase();
-    }
-    
-    /**
-     * Automatically generate translation keys for config tooltips. Relies on custom tooltip wrapping.
-     */
-
-    public static Component[] fieldTooltip(TrackedValue<?> field, boolean wrap) {
-        String tooltipKey = "config.%s.%s.tooltip".formatted(MOD_ID, toSnakeCase(field.key().toString()));
-        if (wrap)
-            return createTooltip(Component.empty(), tooltipKey).toArray(new Component[0]);
-        else return List.of(ModHelpers.translatableWithFallback(tooltipKey, "")).toArray(new Component[0]);
-    }
-
-    /**
-     * Set a config field.
-     */
-    public static void fieldSetter(boolean instance, TrackedValue<Boolean> field) {
-        field.setValue(instance);
-    }
-    public static void fieldSetter(Integer instance, TrackedValue<Integer> field) {
-        field.setValue(instance);
-    }
-    public static void fieldSetter(String instance, TrackedValue<String> field) {
-        field.setValue(instance);
-    }
-    public static void fieldSetter(Color instance, TrackedValue<Integer> field) {
-        field.setValue(instance.getRGB());
     }
 
     private static <T, V> void addMissingTranslations(Registry<T> registry, Map<String, Map<String, String>> namespaces, Function<T, V> valueTransform, Function<V, DescriptionKey> descGetter, Function<V, List<Component>> potentialKeys) {
@@ -448,19 +230,11 @@ public class ModHelpers {
 			return;
         }
         for (ResourceKey<T> key : registry.registryKeySet()) {
-            V value = valueTransform.apply
-            //? if >=1.21.2 {
-            (registry.getValue(key));
-            //?} else {
-            /*(registry.get(key));
-            *///?}
+            //~ if >=1.21.2 'get('->'getValue('
+            V value = valueTransform.apply(registry.getValue(key));
             DescriptionKey description = descGetter.apply(value);
             List<String> keys = new ArrayList<>(potentialKeys.apply(value).stream().map(Component::getString).toList());
-            //? if >1.21.10 || fabric {
-            var id = key.identifier();
-            //?} else {
-            /*var id = key.location();
-            *///?}
+            var id = key.asphodel$identifier();
             if (description.isEmpty()) {
                 LOGGER.warn("[Item Descriptions] Couldn't get lore key for {}: {}!", registry.getAny().get(), id);
             } else if (keys.stream().noneMatch(elementId -> Language.getInstance().has(elementId))) {
@@ -478,7 +252,7 @@ public class ModHelpers {
     @SuppressWarnings("unchecked")
     public static void generateMissingTranslations(RegistryGetter registryGetter) {
         ModClient.LOGGER.info("[Item Descriptions] Creating missing translations files");
-        File folder = Platform.INSTANCE.getMissingTranslationsPath();
+        File folder = getMissingTranslationsPath();
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         Map<String, Map<String, String>> namespaces = new HashMap<>();
         addMissingTranslations(BuiltInRegistries.ENTITY_TYPE, namespaces, Function.identity(), EntityDescriptions::getDescriptionKey, TagHelpers::findAllPotentialKeys);
@@ -501,5 +275,10 @@ public class ModHelpers {
                 ModClient.LOGGER.error("[Item Descriptions] Failed to write missing descriptions file", e);
             }
         }
+    }
+
+    static File getMissingTranslationsPath() {
+        Path savePath = Platform.INSTANCE.getGameDir().resolve("data").resolve(ModClient.MOD_ID).resolve("missing");
+        return savePath.toFile();
     }
 }

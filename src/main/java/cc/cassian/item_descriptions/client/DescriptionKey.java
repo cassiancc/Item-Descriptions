@@ -3,6 +3,7 @@ package cc.cassian.item_descriptions.client;
 import cc.cassian.item_descriptions.client.helpers.ModHelpers;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.locale.Language;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -50,7 +51,7 @@ public class DescriptionKey {
                 this.path = id[2];
             } else {
                 this.type = id[0];
-                this.namespace = "minecraft";
+                this.namespace = Identifier.DEFAULT_NAMESPACE;
                 this.path = id[1];
             }
             this.suffix = "";
@@ -61,7 +62,7 @@ public class DescriptionKey {
             this.suffix = "";
             this.type = type;
         } else {
-            this.namespace = "minecraft";
+            this.namespace = Identifier.DEFAULT_NAMESPACE;
             this.suffix = "";
             this.path = key;
             this.type = type;
@@ -99,7 +100,7 @@ public class DescriptionKey {
             loreKey = new DescriptionKey("entity", translationKey);
             //Tropical fish have 20 different variants and their description should be the same.
             if (translationKey.contains("tropical_fish")) {
-                loreKey = new DescriptionKey("entity", "minecraft", "tropical_fish");
+                loreKey = new DescriptionKey("entity", Identifier.DEFAULT_NAMESPACE, "tropical_fish");
             }
             //In case an entity tooltip is misconfigured, try checking for an "old style" key.
             else if (loreKey.hasTranslation()) return loreKey;
@@ -115,7 +116,7 @@ public class DescriptionKey {
     public int getNamespacePrecision() {
         return switch (namespace) {
             case "c", "fabric", "forge" -> 0;
-            case "minecraft" -> 1;
+            case Identifier.DEFAULT_NAMESPACE -> 1;
             case "item_descriptions" -> 3;
             default -> 2;
         };
@@ -214,7 +215,7 @@ public class DescriptionKey {
 
     public MutableComponent toText() {
         var newAdd = toString();
-        return ModHelpers.translatableWithFallback(newAdd, newAdd);
+        return Component.translatableWithFallback(newAdd, newAdd);
     }
 
     public boolean hasTranslation() {

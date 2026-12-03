@@ -42,9 +42,6 @@ jsonlang {
 
 repositories {
     mavenLocal()
-    maven ( "https://maven.minecraftforge.net" ) {
-        name = "Minecraft Forge"
-    }
     maven {
         name = "shedaniel (Cloth Config)"
         url = uri("https://maven.shedaniel.me/")
@@ -127,30 +124,13 @@ dependencies {
 
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-
     // YACL
     if (hasProperty("deps.yacl")) {
-        compileOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
         localRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
-    } else {
-        compileOnly("dev.isxander:yet-another-config-lib:3.7.1+1.21.6-neoforge") {
-            isTransitive = false
-        }
-    }
-    // Cloth Config
-    if (hasProperty("deps.cloth")) {
-        compileOnly("me.shedaniel.cloth:cloth-config-fabric:${property("deps.cloth")}")
-    } else {
-        compileOnly("me.shedaniel.cloth:cloth-config-neoforge:19.0.147")
     }
     // Mod Menu
     if (hasProperty("deps.modmenu")) {
-        compileOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
         localRuntime("maven.modrinth:modmenu:${property("deps.modmenu")}")
-    } else {
-        compileOnly("com.terraformersmc:modmenu:18.0.0-alpha.8")
     }
     // Useful Spyglass
     if (hasProperty("deps.useful_spyglass")) {
@@ -183,7 +163,15 @@ dependencies {
         localRuntime("mcp.mobius.waila:wthit:fabric-${property("deps.wthit")}")
         localRuntime("lol.bai:badpackets:fabric-${property("deps.badpackets")}")
     }
+    val asphodelApiMcVersion = if (mcVersion == "26.4") {
+        "26.4-pre-3"
+    } else {
+        property("deps.minecraft")
+    }
     compileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}")
+    implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel_api")}+$asphodelApiMcVersion"){
+        exclude("net.fabricmc")
+    }
 }
 
 configurations.all {
@@ -241,7 +229,7 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
-        optional("yacl")
+        requires("asphodel-api")
         optional("jade")
         optional("modmenu")
     }
@@ -253,8 +241,9 @@ publishMods {
         minecraftVersions.add(property("publish.curseforge_minecraft_version").toString())
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
-        clientRequired=true
-        serverRequired=false
+        client=true
+        server=false
+        requires("asphodel-api")
     }
 }
 

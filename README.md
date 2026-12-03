@@ -1,7 +1,7 @@
 # Item Descriptions
 
-<a href='https://modrinth.com/mod/pyrite/versions?l=fabric'><img alt="fabric" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_vector.svg"></a>
-<a href='https://modrinth.com/mod/pyrite/versions?l=neoforge&l=forge'><img alt="forge" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/forge_vector.svg"></a>
+<a href='https://modrinth.com/mod/item-descriptions/versions?l=fabric'><img alt="fabric" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_vector.svg"></a>
+<a href='https://modrinth.com/mod/item-descriptions/versions?l=neoforge&l=forge'><img alt="forge" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/forge_vector.svg"></a>
 <a href='https://modfest.net/vanity/bc25'><img height="56" src="https://raw.githubusercontent.com/worldwidepixel/badges/refs/heads/main/bc25/featured_in/cozy.svg"></a>
 <br>
 
@@ -28,14 +28,13 @@ Item Descriptions supports descriptions for enchantments as well, with descripti
 ## Installation
 
 Item Descriptions is a completely clientside mod for Fabric and NeoForge. 
-- On Fabric, only [Fabric API](https://modrinth.com/mod/fabric-api) is required.
-- On NeoForge, there are no dependencies.
-- Mod settings are available with [Mod Menu](https://modrinth.com/mod/mod-menu) (only required on Fabric) and [Cloth Config](https://modrinth.com/mod/cloth-config).
+- [Asphodel API](https://modrinth.com/mod/asphodel-api) is required.
+- Mod settings are available with [Mod Menu](https://modrinth.com/mod/mod-menu) (only required on Fabric).
 
 <details>
 <summary>Mod Support</summary>
 
-When [Mod Menu](https://modrinth.com/mod/mod-menu) (only required on Fabric) and [Cloth Config](https://modrinth.com/mod/cloth-config) are installed, you can configure mod settings ingame, including the tooltip key, tooltkip colour, "always on" mode, block/entity descriptions, and more.
+When [Mod Menu](https://modrinth.com/mod/mod-menu) (only required on Fabric) is installed, you can configure mod settings ingame, including the tooltip key, tooltip colour, "always on" mode, block/entity descriptions, and more.
 
 When [Jade](https://modrinth.com/mod/jade)/[WTHIT](https://modrinth.com/mod/wthit)/[HWYLA](https://modrinth.com/mod/hwyla) is installed, it will show block and entity descriptions in its informational HUD.
 
@@ -68,5 +67,3 @@ The interface used was inspired by the one present in the Better Than Adventure 
 The code for reading an item's enchantments is based on code present in [idwtialsimmoedm](https://modrinth.com/mod/idwtialsimmoedm) under its [MIT License](https://github.com/gliscowo/idwtialsimmoedm/blob/1.21/LICENSE).
 
 For Polymer support, some code was copied from Polymer under its [LGPL License](https://github.com/Patbox/polymer/blob/dev/1.21.4/LICENSE).
-
-This repository contains a compiled JAR of Quark to allow for the mod to be compiled against. Quark is distributed here in accordance with its [Attribution-NonCommercial-ShareAlike 3.0 Unported License](https://github.com/VazkiiMods/Quark/blob/master/LICENSE.md).
